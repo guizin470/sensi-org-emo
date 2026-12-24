@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10091b">
+<title>SENSI ORG EMO</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#321052,#09070e 60%);color:#fff;font-family:Arial,sans-serif;padding:18px}
+.wrap{max-width:560px;margin:auto}header{text-align:center;padding:18px 8px}h1{margin:0;color:#d7a6ff;font-size:29px;letter-spacing:1px}header p{color:#c9b8d8;margin:8px 0}
+.card{background:#171020;border:1px solid #673b86;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 8px 28px #0008}
+h2{font-size:18px;color:#e2baff;margin:0 0 14px}label{display:block;color:#d7c9e2;font-size:13px;margin:12px 0 6px}
+input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #684488;background:#0d0913;color:#fff;font-size:15px}
+button{border:0;border-radius:11px;padding:13px 16px;background:linear-gradient(90deg,#7b2cbf,#b45cff);color:white;font-weight:bold;font-size:15px;width:100%;margin-top:12px}
+button:active{transform:scale(.99)}.small{font-size:12px;color:#bca9ca;line-height:1.5}.hidden{display:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.value{background:#0d0913;border:1px solid #593475;border-radius:12px;padding:13px;text-align:center}.value b{display:block;color:#d9a8ff;font-size:25px;margin-top:5px}
+#results{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:8px}.actions button{flex:1}
+.notice{border-left:3px solid #b45cff;padding:9px 12px;background:#21152c;border-radius:7px;color:#d9c8e7;font-size:12px;line-height:1.5}
+</style></head><body><main class="wrap">
+<header><h1>⚡ SENSI ORG EMO</h1><p>GERADOR DE SENSIBILIDADE • FREE FIRE</p></header>
+<section class="card" id="login"><h2>🔐 Acesso exclusivo</h2><label>Digite a chave de acesso</label><input id="key" type="password" placeholder="Sua chave"><button onclick="enter()">ENTRAR</button><p class="small" id="err"></p></section>
+<div id="app" class="hidden">
+<section class="card"><h2>🎯 Personalize sua configuração</h2>
+<label>Dispositivo</label><select id="os"><option>Android</option><option>iOS</option></select>
+<label>Potência do aparelho</label><select id="device"><option value="low">Básico</option><option value="mid" selected>Intermediário</option><option value="high">Avançado</option></select>
+<label>Estilo de jogo</label><select id="style"><option value="rush">Rush / puxada rápida</option><option value="control">Controle / precisão</option><option value="balanced" selected>Equilibrado</option></select>
+<label>DPI (opcional)</label><input id="dpi" type="number" min="300" max="1000" placeholder="Ex.: 480">
+<label>Tamanho do botão de tiro (%)</label><input id="fire" type="number" min="30" max="100" value="50" placeholder="Ex.: 50">
+<button onclick="generate()">GERAR MINHA SENSI</button></section>
+<section class="card"><h2>🔥 Sua configuração</h2><div id="results">
+<div class="value">Geral<b id="geral">—</b></div><div class="value">Ponto vermelho<b id="red">—</b></div>
+<div class="value">Mira 2x<b id="x2">—</b></div><div class="value">Mira 4x<b id="x4">—</b></div>
+<div class="value">AWM<b id="awm">—</b></div><div class="value">Olhadinha<b id="look">—</b></div></div>
+<div class="actions"><button onclick="copy()">COPIAR SENSI</button><button onclick="generate()">GERAR OUTRA</button></div>
+<p class="notice">Dica: teste no campo de treinamento e ajuste de 2 em 2 pontos. A sensibilidade ajuda no controle, mas não garante capa automático.</p>
+</section></div></main>
+<script>
+const ACCESS_KEY="orgemo1k";
+function enter(){if(document.getElementById('key').value===ACCESS_KEY){document.getElementById('login').classList.add('hidden');document.getElementById('app').classList.remove('hidden');}else document.getElementById('err').textContent='Chave incorreta. Tente novamente.';}
+function clamp(v,min,max){return Math.max(min,Math.min(max,v))}
+function generate(){
+ const device=document.getElementById('device').value, style=document.getElementById('style').value;
+ const dpi=Number(document.getElementById('dpi').value)||480, fire=Number(document.getElementById('fire').value)||50;
+ const base={low:0,mid:4,high:8}[device], mode={rush:8,control:-5,balanced:0}[style];
+ const dpiAdj=clamp(Math.round((dpi-480)/35),-5,5), fireAdj=clamp(Math.round((fire-50)/8),-3,4);
+ let g=clamp(185+base+mode+dpiAdj-fireAdj,150,200);
+ let vals={geral:g,red:clamp(g-7,140,200),x2:clamp(g-19,125,195),x4:clamp(g-31,110,190),awm:clamp(g-78,45,130),look:200};
+ Object.keys(vals).forEach(k=>document.getElementById(k).textContent=vals[k]);
+}
+function copy(){let t=['SENSI ORG EMO','Geral: '+geral.textContent,'Ponto vermelho: '+red.textContent,'2x: '+x2.textContent,'4x: '+x4.textContent,'AWM: '+awm.textContent,'Olhadinha: '+look.textContent].join('\n');navigator.clipboard.writeText(t).then(()=>alert('Sensi copiada!')).catch(()=>alert(t));}
+</script></body></html>
