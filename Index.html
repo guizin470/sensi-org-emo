@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10091b"><title>SENSI ORG EMO</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10091b;color:#fff;font-family:Arial,sans-serif;text-align:center}header{padding:28px 12px;background:linear-gradient(135deg,#241632,#451b61)}h1{color:#d5a0ff;margin:5px}header p{color:#e4d3ef;font-size:13px}.card{background:#241632;border:1px solid #8749ad;border-radius:16px;padding:17px;margin:14px auto;max-width:620px;width:calc(100% - 24px);text-align:left}.card h2{text-align:center;font-size:18px;margin:5px 0 15px}.profiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.profile{padding:12px 5px;border:1px solid #71418d;border-radius:10px;background:#160f21;color:white;font-weight:bold}.profile.active{background:linear-gradient(90deg,#9333ea,#ec4899);border-color:transparent}label{display:block;text-align:left;font-size:12px;color:#d9c2e9;margin:12px 0 5px}select,input{width:100%;padding:12px;background:#160f21;color:white;border:1px solid #71418d;border-radius:9px;font-size:14px}button.action{background:linear-gradient(90deg,#9333ea,#ec4899);color:white;border:0;padding:14px;border-radius:10px;font-weight:bold;width:100%;margin-top:16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.resultgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.value{background:#160f21;padding:12px;border-radius:10px;text-align:center;border:1px solid #503165}.value span{display:block;color:#c9b5d9;font-size:12px}.value strong{font-size:25px}.note{color:#c9b5d9;font-size:11px;line-height:1.5}.hidden{display:none}footer{color:#8e7c9d;font-size:11px;padding:20px}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.profiles{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><h1>⚡ SENSI ORG EMO</h1><p>GERADOR AVANÇADO • FREE FIRE • GRÁTIS</p></header>
+
+<section class="card">
+<h2>🏆 Escolha o perfil</h2>
+<div class="profiles">
+<button class="profile active" data-player="marechal">Marechal</button>
+<button class="profile" data-player="two9">Two9</button>
+<button class="profile" data-player="nobru">Nobru</button>
+<button class="profile" data-player="cerol">Cerol</button>
+<button class="profile" data-player="rush">Rush</button>
+<button class="profile" data-player="capa">Capa / puxada</button>
+</div>
+<p class="note">Perfis ilustrativos inspirados em estilos de jogo. Não são configurações oficiais confirmadas pelos jogadores.</p>
+</section>
+
+<section class="card">
+<h2>📱 Dados do celular</h2>
+<div class="grid">
+<div><label>Sistema</label><select id="system"><option>Android</option><option>iPhone (iOS)</option></select></div>
+<div><label>Marca</label><select id="brand"><option>Samsung</option><option>Xiaomi / POCO / Redmi</option><option>Motorola</option><option>Apple</option><option>Realme</option><option>Infinix</option><option>ASUS</option><option>Outra</option></select></div>
+</div>
+<label>Modelo do aparelho (opcional)</label><input id="model" placeholder="Ex.: POCO X8 Pro, iPhone 15">
+<div class="grid">
+<div><label>Memória RAM</label><select id="ram"><option value="4">Até 4 GB</option><option value="6">6 GB</option><option value="8" selected>8 GB</option><option value="12">12 GB</option><option value="16">16 GB ou mais</option></select></div>
+<div><label>Taxa de atualização</label><select id="hz"><option value="60">60 Hz</option><option value="90">90 Hz</option><option value="120" selected>120 Hz ou mais</option></select></div>
+</div>
+<label>Estilo de jogo</label><select id="style"><option value="balanced">Equilibrado</option><option value="rush">Rush / agressivo</option><option value="precision">Precisão</option></select>
+<button class="action" onclick="generate()">GERAR MINHA CONFIGURAÇÃO 🔥</button>
+</section>
+
+<section class="card hidden" id="output">
+<h2>🎯 SUA SENSI ORG EMO</h2>
+<div class="resultgrid" id="sensis"></div>
+<div class="resultgrid" style="margin-top:9px">
+<div class="value"><span>DPI sugerida</span><strong id="dpi">—</strong></div>
+<div class="value"><span>Botão de tiro</span><strong id="fire">—</strong></div>
+</div>
+<p class="note" id="device"></p>
+<p class="note">DPI é uma sugestão experimental para Android; alterar a menor largura/DPI pode mudar toda a interface do celular. Anote o valor original antes de mexer. No iPhone, o ajuste de DPI não é disponibilizado pelo iOS.</p>
+<button class="action" onclick="copyConfig()">COPIAR CONFIGURAÇÃO</button>
+</section>
+<footer>SENSI ORG EMO • Ferramenta independente e não oficial.</footer>
+
+<script>
+const profiles={
+ marechal:{v:[188,184,176,158,90,190],dpi:520,fire:48},
+ two9:{v:[192,188,180,162,92,195],dpi:560,fire: 50},
+ nobru:{v:[190,185,178,160,92,190],dpi:500,fire:47},
+ cerol:{v:[188,180,174,155,88,190],dpi:480,fire:50},
+ rush:{v:[195,190,182,165,95,195],dpi:580,fire:53},
+ capa:{v:[194,190,180,160,90,190],dpi:540,fire:49}
+};
+let selected='marechal',latest='';
+document.querySelectorAll('.profile').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.profile').forEach(x=>x.classList.remove('active'));
+ b.classList.add('active');selected=b.dataset.player;
+}));
+function generate(){
+ let p=profiles[selected], vals=[...p.v];
+ let ram=+document.getElementById('ram').value,hz=+document.getElementById('hz').value;
+ let adj=(ram<=4?-5:ram>=12?2:0)+(hz===120?2:hz===90?1:0);
+ if(document.getElementById('style').value==='rush')adj+=3;
+ if(document.getElementById('style').value==='precision')adj-=4;
+ vals=vals.map((v,i)=>Math.max(50,Math.min(200,v+(i===4?Math.round(adj/2):adj))));
+ let android=document.getElementById('system').value==='Android';
+ let dpi=android?Math.max(400,Math.min(650,p.dpi+(ram<=4?-20:ram>=12?10:0))):'Não disponível';
+ let fire=p.fire;
+ if(document.getElementById('style').value==='rush')fire+=2;
+ if(document.getElementById('style').value==='precision')fire-=2;
+ const labels=['Geral','Ponto vermelho','Mira 2x','Mira 4x','Mira AWM','Olhadinha'];
+ document.getElementById('sensis').innerHTML=labels.map((n,i)=>`<div class="value"><span>${n}</span><strong>${vals[i]}</strong></div>`).join('');
+ document.getElementById('dpi').textContent=dpi;
+ document.getElementById('fire').textContent=fire+'%';
+ let model=document.getElementById('model').value||document.getElementById('brand').value;
+ document.getElementById('device').textContent='Perfil: '+selected.toUpperCase()+' • Aparelho: '+model+' • Sistema: '+document.getElementById('system').value;
+ latest='SENSI ORG EMO\nPerfil: '+selected+'\nAparelho: '+model+'\nSistema: '+document.getElementById('system').value+'\n'+labels.map((n,i)=>n+': '+vals[i]).join('\n')+'\nDPI: '+dpi+'\nBotão de tiro: '+fire+'%';
+ document.getElementById('output').classList.remove('hidden');
+ document.getElementById('output').scrollIntoView({behavior:'smooth'});
+}
+function copyConfig(){
+ if(!latest)return;
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(latest).then(()=>alert('Configuração copiada!')).catch(()=>fallbackCopy())}else fallbackCopy();
+}
+function fallbackCopy(){let t=document.createElement('textarea');t.value=latest;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();alert('Configuração copiada!')}
+</script>
+</body>
+</html>
